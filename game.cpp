@@ -221,8 +221,11 @@ void play(Player *player)
 
     int round_number = get_round_number();
 
+    string name = "";
     cout << "\nEnter Your Name: ";
-    cin >> player->name;
+    cin.ignore(); // clears junk data from input stream
+    getline(cin, name);
+    (name == "") ? player->name = "Player" : player->name = name;
 
     for (int current_round_number = 1; current_round_number <= round_number; current_round_number++)
     {
